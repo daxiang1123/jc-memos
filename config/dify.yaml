@@ -1,0 +1,15 @@
+# config/dify.yaml
+baseUrl: "https://chat.strensmind.com:16443/v1" # DIFY API 基础 URL
+enableAiComment: true                         # AI 评论开关 (true/false)
+appConfigs:
+  - name: "夸夸小助手"                           # AI 应用1 名称
+    apiKey: "app-1s0HUASnlNcSxpzY6chi6Duj"     # AI 应用1 秘钥 (请填写真实的秘钥)
+    CreatorUsername: "kuakua"                      # 夸夸小助手在 Memos 系统中的用户名 (请修改为真实存在的用户名)
+  - name: "能量小助手"                           # AI 应用2 名称
+    apiKey: "app-08YTS8k88ADRPg7cbjd1J9pZ"     # AI 应用2 秘钥 (请填写真实的秘钥)
+    CreatorUsername: "nengliang"                      # 能量小助手在 Memos 系统中的用户名 (请修改为真实存在的用户名)
+  
+  # 你可以添加更多应用配置
+  # - name: "能量小助手"
+  #   apiKey: "your-other-api-key-2"
+  #   CreatorUsername: 102                        # 能量小助手在 Memos 系统中的用户 ID
