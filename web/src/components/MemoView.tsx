@@ -3,6 +3,7 @@ import { BookmarkIcon, EyeOffIcon, MessageCircleMoreIcon } from "lucide-react";
 import { memo, useCallback, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import useAsyncEffect from "@/hooks/useAsyncEffect";
+import MemoCommentsView from "./MemoCommentsView";
 import useCurrentUser from "@/hooks/useCurrentUser";
 import useNavigateTo from "@/hooks/useNavigateTo";
 import { useMemoStore } from "@/store/v1";
@@ -239,7 +240,8 @@ const MemoView: React.FC<Props> = (props: Props) => {
             />
             {memo.location && <MemoLocationView location={memo.location} />}
             <MemoResourceListView resources={memo.resources} />
-            <MemoRelationListView memo={memo} relations={memo.relations} parentPage={parentPage} />
+            {!isInMemoDetailPage && <MemoCommentsView memo={memo} relations={memo.relations} parentPage={parentPage} />}
+            {isInMemoDetailPage && <MemoRelationListView memo={memo} relations={memo.relations} parentPage={parentPage} />}
             <MemoReactionistView memo={memo} reactions={memo.reactions} />
           </div>
           {nsfw && !showNSFWContent && (

@@ -7,7 +7,7 @@ import useCurrentUser from "@/hooks/useCurrentUser";
 import { useMemoFilterStore } from "@/store/v1";
 import { viewStore, userStore } from "@/store/v2";
 import { Direction, State } from "@/types/proto/api/v1/common";
-import { Memo } from "@/types/proto/api/v1/memo_service";
+import { Memo, MemoRelation_Type } from "@/types/proto/api/v1/memo_service";
 
 const Home = observer(() => {
   const user = useCurrentUser();
@@ -54,6 +54,14 @@ const Home = observer(() => {
       listSort={(memos: Memo[]) =>
         memos
           .filter((memo) => memo.state === State.NORMAL)
+          // 过滤掉评论类型的 memo，避免在主信息流中显示
+          .filter((memo) => {
+            // 检查 memo 是否是评论
+            const isComment = memo.relations.some(
+              (relation) => relation.type === MemoRelation_Type.COMMENT && relation.memo?.name === memo.name
+            );
+            return !isComment;
+          })
           .sort((a, b) =>
             viewStore.state.orderByTimeAsc
               ? dayjs(a.displayTime).unix() - dayjs(b.displayTime).unix()
